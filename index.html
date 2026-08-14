@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>청약가점계산기 | 무주택기간·부양가족·청약통장 가입기간 84점 자동 계산</title>
+<meta name="description" content="주택청약 가점 계산기. 무주택기간(32점), 부양가족 수(35점), 청약통장 가입기간(17점)을 넣으면 84점 만점 기준 청약가점을 자동으로 계산합니다." />
+<style>body{margin:0;background:#f4f6fa}</style>
+</head>
+<body>
+<div id="cyg">
+  <div class="card">
+    <h1>청약가점 계산기</h1>
+    <p class="lead">민영주택 가점제 84점 만점 기준으로 항목별 점수를 자동 계산합니다.</p>
+
+    <div class="field">
+      <span class="label">무주택 기간 <em>(최대 32점)</em></span>
+      <div class="inp-row two">
+        <div class="wrap"><input type="text" id="cyg_hyY" inputmode="numeric" placeholder="0" /><span class="unit">년</span></div>
+        <div class="wrap"><input type="text" id="cyg_hyM" inputmode="numeric" placeholder="0" /><span class="unit">개월</span></div>
+      </div>
+      <label class="chk" id="cyg_u30Wrap"><input type="checkbox" id="cyg_u30" />만 30세 미만 미혼 (무주택 기간 0점)</label>
+      <div class="hint" id="cyg_hyHint"></div>
+    </div>
+
+    <div class="field">
+      <span class="label">부양가족 수 <em>(최대 35점, 본인 제외)</em></span>
+      <div class="seg" id="cyg_fam">
+        <button data-v="0" class="on">0명</button>
+        <button data-v="1">1명</button>
+        <button data-v="2">2명</button>
+        <button data-v="3">3명</button>
+        <button data-v="4">4명</button>
+        <button data-v="5">5명</button>
+        <button data-v="6">6명↑</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">청약통장 가입 기간 <em>(최대 17점)</em></span>
+      <div class="inp-row two">
+        <div class="wrap"><input type="text" id="cyg_acY" inputmode="numeric" placeholder="0" /><span class="unit">년</span></div>
+        <div class="wrap"><input type="text" id="cyg_acM" inputmode="numeric" placeholder="0" /><span class="unit">개월</span></div>
+      </div>
+      <div class="hint" id="cyg_acHint"></div>
+    </div>
+
+    <div class="result">
+      <div class="rlabel">내 청약가점</div>
+      <div class="rval"><span id="cyg_out">0</span><small>/ 84점</small></div>
+      <div class="rsub" id="cyg_outSub"></div>
+      <span class="badge" id="cyg_badge">점수를 입력하세요</span>
+    </div>
+
+    <div class="break">
+      <div class="brow"><span>무주택 기간 <i id="cyg_bHyDesc"></i></span><b id="cyg_bHy">0점</b></div>
+      <div class="brow"><span>부양가족 수 <i id="cyg_bFamDesc"></i></span><b id="cyg_bFam">5점</b></div>
+      <div class="brow"><span>청약통장 가입기간 <i id="cyg_bAcDesc"></i></span><b id="cyg_bAc">0점</b></div>
+      <div class="brow total"><span>합계</span><b id="cyg_bTotal">0점</b></div>
+    </div>
+
+    <p class="note">
+      <b>※ 민영주택 일반공급 가점제 기준 참고용입니다. 실제 가점은 입주자모집공고일 기준으로 산정됩니다.</b><br>
+      · 무주택 기간은 <b>만 30세</b>가 기산점이며, 30세 이전에 혼인했다면 <b>혼인신고일</b>부터 계산합니다.<br>
+      · 만 30세 미만 미혼 무주택자는 무주택 기간 0점입니다.<br>
+      · 부양가족은 모집공고일 기준 주민등록등본상 세대원(배우자·직계존속·미혼 직계비속)이며 본인은 제외합니다.<br>
+      · 직계존속은 3년 이상 계속 동일 등본에 등재돼 있어야 하고, 직계비속은 만 30세 이상이면 1년 이상 동일 등본 등재 요건이 있습니다.<br>
+      · 청약통장 가입기간은 통장 전환·예치금 변경·명의변경이 있어도 <b>최초 가입일</b> 기준입니다.<br>
+      · 가점 오기재는 부적격 당첨 사유가 됩니다. 최종 확인은 청약홈에서 하세요.
+    </p>
+  </div>
+</div>
+
+<style>
+  #cyg{
+    --bg:#f4f6fa; --card:#fff; --ink:#1a2233; --sub:#5b6577;
+    --line:#e3e8f0; --brand:#1f6feb; --brand-d:#1657c0;
+    --accent:#0f9d58; --warn:#b26a00; --soft:#eef3fb;
+    max-width:540px; margin:16px auto; padding:0 4px;
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;
+    color:var(--ink); line-height:1.5; -webkit-text-size-adjust:100%;
+  }
+  #cyg *{box-sizing:border-box;margin:0;padding:0}
+  #cyg .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+  #cyg h1{font-size:20px;font-weight:800;letter-spacing:-.4px}
+  #cyg .lead{font-size:13px;color:var(--sub);margin-top:6px}
+  #cyg .field{margin-top:18px}
+  #cyg .label{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:8px;display:block}
+  #cyg .label em{font-style:normal;font-weight:600;color:var(--brand);font-size:12px}
+  #cyg .seg{display:flex;gap:6px;flex-wrap:wrap}
+  #cyg .seg button{
+    flex:1;min-width:52px;padding:10px 6px;font-size:14px;font-weight:700;cursor:pointer;
+    background:var(--soft);color:var(--sub);border:1.5px solid var(--line);border-radius:10px;transition:.12s;
+  }
+  #cyg .seg button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  #cyg .inp-row.two{display:flex;gap:8px}
+  #cyg .wrap{position:relative;flex:1}
+  #cyg input[type=text]{
+    width:100%;padding:13px 52px 13px 14px;font-size:16px;font-weight:700;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;text-align:right;
+  }
+  #cyg input[type=text]:focus{border-color:var(--brand)}
+  #cyg input[type=text]:disabled{background:#f1f3f7;color:#9aa3b2}
+  #cyg .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--sub);font-weight:700;pointer-events:none}
+  #cyg .hint{font-size:12px;color:var(--brand);margin-top:6px;text-align:right;font-weight:700;min-height:16px}
+  #cyg .chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--ink);cursor:pointer;user-select:none}
+  #cyg .chk input{width:18px;height:18px;accent-color:var(--brand)}
+  #cyg .result{margin-top:20px;background:linear-gradient(135deg,#1f6feb 0%,#1657c0 100%);border-radius:14px;padding:18px 20px;color:#fff}
+  #cyg .result .rlabel{font-size:13px;opacity:.9}
+  #cyg .result .rval{font-size:36px;font-weight:900;letter-spacing:-1px;margin-top:2px}
+  #cyg .result .rval small{font-size:15px;font-weight:700;opacity:.85;margin-left:4px}
+  #cyg .result .rsub{font-size:12px;opacity:.92;margin-top:4px}
+  #cyg .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-top:8px;background:rgba(255,255,255,.18);color:#fff}
+  #cyg .break{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+  #cyg .brow{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;color:var(--sub);gap:10px}
+  #cyg .brow i{font-style:normal;font-size:11.5px;opacity:.75}
+  #cyg .brow b{color:var(--ink);font-weight:700;white-space:nowrap}
+  #cyg .brow.total{border-top:1px dashed var(--line);margin-top:4px;padding-top:9px;font-size:14px}
+  #cyg .brow.total b{color:var(--brand)}
+  #cyg .note{font-size:11.5px;color:var(--sub);margin-top:16px;line-height:1.6;background:var(--soft);padding:12px 14px;border-radius:10px}
+  #cyg .note b{color:var(--warn)}
+</style>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById('cyg_'+id); };
+  var fam = 0;
+
+  function num(v){ return parseInt(String(v).replace(/[^0-9]/g,''),10) || 0; }
+
+  // 무주택기간: 1년 미만 2점, 이후 1년마다 +2점, 15년 이상 32점
+  function houseScore(months){
+    if(months <= 0) return 0;
+    var y = Math.floor(months/12);
+    return Math.min(32, 2*(y+1));
+  }
+  function houseDesc(months){
+    if(months <= 0) return '(0년)';
+    var y=Math.floor(months/12), m=months%12;
+    return '(' + (y? y+'년 ':'') + (m? m+'개월':'') + (y>=15?' 이상':'') + ')';
+  }
+
+  // 부양가족: 0명 5점, 1명당 +5점, 6명 이상 35점
+  function famScore(n){ return Math.min(35, 5 + 5*n); }
+
+  // 청약통장: 6개월 미만 1점, 6개월~1년 2점, 1년 이상 1년마다 +1점, 15년 이상 17점
+  function acctScore(months){
+    if(months <= 0) return 0;
+    if(months < 6) return 1;
+    if(months < 12) return 2;
+    return Math.min(17, Math.floor(months/12) + 2);
+  }
+  function acctDesc(months){
+    if(months <= 0) return '(0개월)';
+    var y=Math.floor(months/12), m=months%12;
+    return '(' + (y? y+'년 ':'') + (m? m+'개월':'') + (y>=15?' 이상':'') + ')';
+  }
+
+  function calc(){
+    var u30 = $('u30').checked;
+    $('hyY').disabled = u30;
+    $('hyM').disabled = u30;
+
+    var hyM = u30 ? 0 : num($('hyY').value)*12 + num($('hyM').value);
+    var acM = num($('acY').value)*12 + num($('acM').value);
+
+    var s1 = u30 ? 0 : houseScore(hyM);
+    var s2 = famScore(fam);
+    var s3 = acctScore(acM);
+    var total = s1 + s2 + s3;
+
+    $('out').textContent = total;
+    $('bHy').textContent = s1 + '점';
+    $('bFam').textContent = s2 + '점';
+    $('bAc').textContent = s3 + '점';
+    $('bTotal').textContent = total + '점';
+    $('bHyDesc').textContent = u30 ? '(만 30세 미만 미혼)' : houseDesc(hyM);
+    $('bFamDesc').textContent = '(' + fam + (fam>=6?'명 이상':'명') + ')';
+    $('bAcDesc').textContent = acctDesc(acM);
+    $('hyHint').textContent = u30 ? '' : (hyM? houseScore(hyM)+'점':'');
+    $('acHint').textContent = acM? acctScore(acM)+'점':'';
+
+    var b=$('badge'), sub=$('outSub');
+    if(total >= 69){ b.textContent='서울 인기 단지 경쟁권'; sub.textContent='최근 서울 주요 단지 당첨 커트라인대(60점대 후반~70점대)에 해당합니다.'; }
+    else if(total >= 60){ b.textContent='수도권 상위권'; sub.textContent='수도권 비인기 단지·지방 인기 단지에서 승산이 있는 구간입니다.'; }
+    else if(total >= 50){ b.textContent='중위권'; sub.textContent='추첨제 물량과 특별공급을 함께 노려보는 편이 유리합니다.'; }
+    else if(total > 0){ b.textContent='가점제 열위'; sub.textContent='추첨제 비중이 높은 단지, 특별공급, 무순위 청약이 현실적입니다.'; }
+    else { b.textContent='점수를 입력하세요'; sub.textContent=''; }
+  }
+
+  ['hyY','hyM','acY','acM'].forEach(function(id){
+    $(id).addEventListener('input', function(){
+      var n = num($(id).value);
+      var cap = (id==='hyM'||id==='acM') ? 11 : 99;
+      if(n > cap) n = cap;
+      $(id).value = n ? n : '';
+      calc();
+    });
+  });
+  $('u30').addEventListener('change', calc);
+
+  var g=$('fam');
+  g.querySelectorAll('button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      g.querySelectorAll('button').forEach(function(b){b.classList.remove('on');});
+      btn.classList.add('on');
+      fam = parseInt(btn.getAttribute('data-v'),10);
+      calc();
+    });
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>
